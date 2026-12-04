@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 export const metadata: Metadata = {
-  title: "Tu Firma Legal | Asesoría en Condominios y Urbanizaciones",
+  title: "Consultora Estratégica | Innovación & Transformación Digital",
   description:
-    "Asesoría legal especializada en edificios, condominios y urbanizaciones en Bolivia.",
+    "Impulsamos empresas con soluciones estratégicas, tecnología a medida y transformación operativa.",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html lang="es">
-      <body className={inter.className}>{children}</body>
+    <html lang="es" className="scroll-smooth dark">
+      <body
+        className={`${jakarta.className} bg-[#060913] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

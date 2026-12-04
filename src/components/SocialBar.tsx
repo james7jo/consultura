@@ -1,52 +1,18 @@
-import { FaInstagram, FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+"use client";
 
-const socials = [
-  { 
-    icon: FaInstagram, 
-    url: "https://instagram.com/tufirma", 
-    label: "Instagram" 
-  },
-  { 
-    icon: FaFacebookF, 
-    url: "https://facebook.com/tufirma", 
-    label: "Facebook" 
-  },
-  { 
-    icon: FaLinkedinIn, 
-    url: "https://linkedin.com/company/tufirma", 
-    label: "LinkedIn" 
-  },
-  { 
-    icon: FaWhatsapp, 
-    url: "https://wa.me/59178311428", 
-    label: "WhatsApp" 
-  },
-];
+import { MessageCircle } from "lucide-react";
 
 export default function SocialBar() {
   return (
-    <section id="contacto" className="py-24 px-6 text-center">
-      <h2 className="text-4xl font-bold mb-4">
-        Conecta con <span className="gradient-text">nosotros</span>
-      </h2>
-      <p className="text-slate-400 mb-10">
-        Escanea el QR de nuestra tarjeta o síguenos en redes.
-      </p>
-
-      <div className="flex gap-6 justify-center">
-        {socials.map((s) => (
-          <a
-            key={s.label}
-            href={s.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={s.label}
-            className="glass p-4 rounded-full hover:bg-cyan-500/20 hover:scale-110 transition"
-          >
-            <s.icon className="w-7 h-7 text-cyan-300" />
-          </a>
-        ))}
-      </div>
-    </section>
+    <a
+      href="https://wa.me/message/3LQVDMO23LIFN1"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp"
+      title="WhatsApp"
+      className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center shadow-xl shadow-emerald-500/30 hover:scale-110 transition-all"
+    >
+      <MessageCircle className="w-7 h-7 fill-current" />
+    </a>
   );
 }
