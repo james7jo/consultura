@@ -8,9 +8,16 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Consultora Estratégica | Innovación & Transformación Digital",
+  title: "Consultoría Jurídica Integral VZ",
   description:
-    "Impulsamos empresas con soluciones estratégicas, tecnología a medida y transformación operativa.",
+    "Asesoría jurídica especializada para edificios, condominios y copropietarios: personería jurídica, reglamentos, asambleas y respaldo legal integral.",
+  icons: {
+    icon: [
+      { url: "/icon.jpeg", type: "image/png" },
+      { url: "/icon.jpeg", rel: "shortcut icon", type: "image/png" },
+    ],
+    apple: [{ url: "/icon.jpeg", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({

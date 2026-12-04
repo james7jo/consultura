@@ -12,7 +12,7 @@ export default function HomePage() {
       {/* Fondo de video persistente en toda la página */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <video
-          src="/fondo-vz.mp4"
+          src="/video2.mp4"
           autoPlay
           loop
           muted
