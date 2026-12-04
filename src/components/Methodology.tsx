@@ -50,14 +50,14 @@ const trayectoria = [
     desde: 2009,
   },
   {
-    cargo: "Docente Universitario",
-    lugar: "Universidad Mayor de San Simón (UMSS)",
-    desde: 2007,
-  },
-  {
     cargo: "CEO",
     lugar: "Fundación CREATING (Creando Organizaciones para Bolivia)",
     desde: 2005,
+  },
+  {
+    cargo: "Docente Universitario",
+    lugar: "Universidad Mayor de San Simón (UMSS)",
+    desde: 2007,
   },
 ];
 
@@ -276,10 +276,10 @@ export default function Methodology() {
 
               <a
                 href="#contacto"
-                className="group/cta mt-7 lg:mt-auto lg:pt-8 w-full lg:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 lg:p-0 rounded-full lg:rounded-none bg-white/[0.06] lg:bg-transparent border border-white/10 lg:border-0 text-sm font-semibold text-white hover:text-cyan-300 transition-colors"
+                className="group mt-7 lg:mt-auto lg:pt-8 w-full lg:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 lg:p-0 rounded-full lg:rounded-none bg-white/[0.06] lg:bg-transparent border border-white/10 lg:border-0 text-sm font-semibold text-white hover:text-cyan-300 transition-colors"
               >
                 Agendar consulta
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
