@@ -5,21 +5,15 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { VZEmblem, VZLines } from "./VZLogo";
 
-const especialidades = [
-  "personerías jurídicas",
-  "estatutos y reglamentos",
-  "actas y asambleas",
-  "ONGs y fundaciones",
-  "propiedad horizontal",
-];
+const especialidades = ["Asociaciones", "Copropietarios"].filter(Boolean);
 
 const servicios = [
+  "Derecho inmobiliario, corporativo y civil",
+  "Asesoría al directorio en registros",
+  "Normativa municipal, departamental y nacional vigente",
   "Personerías jurídicas",
   "Estatutos y reglamentos internos",
   "Actas y libro de actas",
-  "Asociaciones, ONGs y fundaciones",
-  "Condominios y edificios",
-  "Asesoría a directorios",
 ];
 
 /* ---------- Logo VZ 3D giratorio ---------- */
@@ -77,28 +71,40 @@ function Emblema3D() {
 
 /* ---------- Palabra rotativa ---------- */
 function PalabraRotativa() {
+  const reduce = useReducedMotion();
   const [i, setI] = useState(0);
 
   useEffect(() => {
+    if (especialidades.length <= 1 || reduce) return;
     const id = setInterval(
       () => setI((n) => (n + 1) % especialidades.length),
-      2400,
+      2200,
     );
     return () => clearInterval(id);
-  }, []);
+  }, [reduce]);
+
+  const palabraActual = especialidades[i % especialidades.length] ?? "";
+
+  if (reduce) {
+    return (
+      <span className="font-semibold text-cyan-300 whitespace-nowrap">
+        {palabraActual}
+      </span>
+    );
+  }
 
   return (
-    <span className="relative inline-flex h-[1.5em] overflow-hidden align-bottom">
-      <AnimatePresence mode="wait">
+    <span className="relative inline-block h-[1.25em] min-w-[11ch] overflow-hidden align-bottom text-center lg:text-left">
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
-          key={especialidades[i]}
+          key={palabraActual}
           initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="font-semibold text-cyan-300 whitespace-nowrap"
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="block leading-[1.25] font-semibold text-cyan-300 whitespace-nowrap"
         >
-          {especialidades[i]}
+          {palabraActual}
         </motion.span>
       </AnimatePresence>
     </span>
@@ -134,9 +140,8 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-4 drop-shadow"
             >
-              Consultorio Jurídico{" "}
               <span className="bg-gradient-to-r from-slate-100 via-cyan-300 to-slate-300 bg-clip-text text-transparent">
-                Integral VZ
+                Consultora Jurídico Integral{" "}
               </span>
             </motion.h1>
 
@@ -146,7 +151,10 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-xl text-slate-200 max-w-xl mx-auto lg:mx-0 mb-3 leading-relaxed drop-shadow-sm"
             >
-              Respaldo legal para edificios, condominios y copropietarios.
+              Respaldo legal en derecho inmobiliario, corporativo y civil para
+              edificios, condominios y copropietarios, asesorando al directorio
+              en registros y normativa municipal, departamental y nacional
+              vigente.
             </motion.p>
 
             <motion.p

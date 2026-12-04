@@ -84,11 +84,12 @@ const navegacion = [
 ];
 
 const servicios = [
+  "Derecho inmobiliario, corporativo y civil",
+  "Asesoría al directorio en registros",
+  "Normativa municipal, departamental y nacional vigente",
   "Personerías jurídicas",
   "Estatutos y reglamentos internos",
   "Actas y libro de actas",
-  "Asociaciones, ONGs y fundaciones",
-  "Condominios y edificios",
 ];
 
 export default function Footer() {
