@@ -148,15 +148,14 @@ export default function ContactSection() {
 
   const handleWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
-    const org = form.organizacion.trim();
-    const tel = form.telefono.trim();
-    let texto = `Hola Mgr. Daniel Valdivieso, soy *${form.nombre.trim()}*${org ? ` (${org})` : ""}.`;
-    if (form.tema) texto += `\nTema: *${form.tema}*`;
-    texto += `\n\n${form.mensaje.trim()}`;
-    if (tel) texto += `\n\nTeléfono: ${tel}`;
+    const consulta = form.mensaje.trim();
+    if (!consulta) {
+      window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+      return;
+    }
 
     const separator = WHATSAPP_URL.includes("?") ? "&" : "?";
-    const url = `${WHATSAPP_URL}${separator}text=${encodeURIComponent(texto)}`;
+    const url = `${WHATSAPP_URL}${separator}text=${encodeURIComponent(consulta)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -347,3 +346,5 @@ export default function ContactSection() {
     </section>
   );
 }
+
+    
