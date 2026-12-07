@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Send, ArrowUpRight } from "lucide-react";
 
 /* ---------- Datos ---------- */
-const WHATSAPP_URL = "https://wa.me/message/3LQVDMO23LIFN1";
+const WHATSAPP_URL = "https://wa.me/59175252477";
 
 const mapsUrl =
   "https://www.google.com/maps/search/?api=1&query=Edif.+Pinto+Palace+Calle+Jord%C3%A1n+San+Mart%C3%ADn+Cochabamba";
