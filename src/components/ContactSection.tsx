@@ -98,7 +98,7 @@ const datos = [
   {
     icon: Phone,
     label: "Teléfono",
-    value: "76496644",
+    value: "75252477",
     href: "tel:+59176496644",
   },
   {
@@ -277,116 +277,82 @@ export default function ContactSection() {
             </div>
 
             {/* ---------- Formulario ---------- */}
-            <form
-              onSubmit={handleWhatsApp}
-              className="lg:col-span-3 p-5 sm:p-8 space-y-4"
-            >
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-white">
-                  Consulta directa
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Complete el formulario y continúe la conversación por
-                  WhatsApp.
-                </p>
-              </div>
+                     
+              {/* ---------- Mensaje Directo WhatsApp ---------- */}
+<form
+  onSubmit={handleWhatsApp}
+  className="lg:col-span-3 p-5 sm:p-8 flex flex-col justify-between space-y-5"
+>
+  <div className="space-y-4">
+    <div>
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-400 mb-1">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        Respuesta rápida
+      </span>
+      <h3 className="text-xl sm:text-2xl font-bold text-white">
+        Escríbanos directo por WhatsApp
+      </h3>
+      <p className="text-sm text-slate-400 mt-1">
+        Sin formularios largos. Cuéntenos brevemente su consulta y le
+        respondemos a la brevedad.
+      </p>
+    </div>
 
-              <div className="grid sm:grid-cols-2 gap-3">
-                <label className="block">
-                  <span className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Nombre completo <span className="text-cyan-400">*</span>
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    autoComplete="name"
-                    value={form.nombre}
-                    onChange={set("nombre")}
-                    placeholder="Su nombre"
-                    className={inputCls}
-                  />
-                </label>
-                <label className="block">
-                  <span className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Teléfono
-                  </span>
-                  <input
-                    type="tel"
-                    autoComplete="tel"
-                    inputMode="tel"
-                    value={form.telefono}
-                    onChange={set("telefono")}
-                    placeholder="Ej. 76496644"
-                    className={inputCls}
-                  />
-                </label>
-              </div>
+    {/* Atajos rápidos (opcional: rellenan el mensaje al hacer clic) */}
+    <div className="flex flex-wrap gap-1.5">
+      {temas.map((t) => {
+        const on = form.tema === t;
+        return (
+          <button
+            type="button"
+            key={t}
+            onClick={() =>
+              setForm((f) => ({
+                ...f,
+                tema: on ? "" : t,
+                mensaje: on
+                  ? f.mensaje
+                  : `Hola, quisiera realizar una consulta sobre ${t.toLowerCase()}. `,
+              }))
+            }
+            aria-pressed={on}
+            className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+              on
+                ? "bg-emerald-400/15 border-emerald-400/50 text-emerald-200"
+                : "bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:border-white/25"
+            }`}
+          >
+            + {t}
+          </button>
+        );
+      })}
+    </div>
 
-              <label className="block">
-                <span className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Edificio / condominio / organización
-                </span>
-                <input
-                  type="text"
-                  autoComplete="organization"
-                  value={form.organizacion}
-                  onChange={set("organizacion")}
-                  placeholder="Nombre de su edificio o entidad"
-                  className={inputCls}
-                />
-              </label>
+    {/* Único campo de texto */}
+    <label className="block">
+      <textarea
+        rows={4}
+        required
+        value={form.mensaje}
+        onChange={set("mensaje")}
+        placeholder="Hola, necesito asesoría legal para..."
+        className={`${inputCls} resize-none text-base leading-relaxed p-4 bg-white/[0.04] focus:border-emerald-400/50`}
+      />
+    </label>
+  </div>
 
-              <fieldset>
-                <legend className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Tema
-                </legend>
-                <div className="flex flex-wrap gap-2">
-                  {temas.map((t) => {
-                    const on = form.tema === t;
-                    return (
-                      <button
-                        type="button"
-                        key={t}
-                        onClick={() =>
-                          setForm((f) => ({ ...f, tema: on ? "" : t }))
-                        }
-                        aria-pressed={on}
-                        className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                          on
-                            ? "bg-cyan-400/15 border-cyan-400/50 text-cyan-200"
-                            : "bg-white/[0.03] border-white/10 text-slate-400 hover:text-white hover:border-white/25"
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              <label className="block">
-                <span className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Mensaje <span className="text-cyan-400">*</span>
-                </span>
-                <textarea
-                  rows={3}
-                  required
-                  value={form.mensaje}
-                  onChange={set("mensaje")}
-                  placeholder="Cuéntenos qué trámite, reglamento o asesoría necesita…"
-                  className={`${inputCls} resize-none`}
-                />
-              </label>
-
-              <button
-                type="submit"
-                className="group w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl font-semibold bg-gradient-to-r from-slate-100 to-slate-300 text-slate-950 hover:from-cyan-300 hover:to-cyan-400 transition-all shadow-lg shadow-black/40"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                Enviar por WhatsApp
-                <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
-            </form>
+  <button
+    type="submit"
+    className="group w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 transition-all shadow-lg shadow-emerald-950/40"
+  >
+    <WhatsAppIcon className="w-5 h-5" />
+    Iniciar chat en WhatsApp
+    <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+  </button>
+</form>    
+                          
+                  
+              
           </div>
         </motion.div>
       </div>
