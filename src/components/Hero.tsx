@@ -152,11 +152,11 @@ export default function Hero() {
               className="text-base sm:text-xl text-slate-200 max-w-xl mx-auto lg:mx-0 mb-3 leading-relaxed drop-shadow-sm"
             >
               Respaldo legal en derecho inmobiliario, corporativo y civil para
-              edificios, condominios y copropietarios —contamos con{" "}
+              edificios, condominios y copropietarios contamos con{" "}
               <span className="font-bold text-cyan-300 underline decoration-cyan-400/60 underline-offset-4">
                 más de 185 asociaciones
               </span>{" "}
-              constituidas legalmente a nivel nacional—, asesorando al
+              constituidas legalmente a nivel nacional, asesorando al
               directorio en registros y normativa municipal, departamental y
               nacional vigente.
             </motion.p>
