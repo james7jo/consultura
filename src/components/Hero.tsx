@@ -141,7 +141,7 @@ export default function Hero() {
               className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-4 drop-shadow"
             >
               <span className="bg-gradient-to-r from-slate-100 via-cyan-300 to-slate-300 bg-clip-text text-transparent">
-                Consultora Jurídico Integral{" "}
+                Consultora Jurídica Integral{" "}
               </span>
             </motion.h1>
 
