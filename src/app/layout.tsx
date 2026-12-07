@@ -8,7 +8,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Consultoría Jurídica Integral VZ",
+  title: "Consultora Jurídica Integral VZ",
   description:
     "Asesoría jurídica especializada para edificios, condominios y copropietarios: personería jurídica, reglamentos, asambleas y respaldo legal integral.",
   icons: {
