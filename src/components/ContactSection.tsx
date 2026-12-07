@@ -13,9 +13,6 @@ const mapsUrl =
 const temas = [
   "Personería jurídica",
   "Estatutos / reglamentos",
-  "Actas y asambleas",
-  "ONG / fundación",
-  "Otro",
 ];
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -286,15 +283,11 @@ export default function ContactSection() {
   <div className="space-y-4">
     <div>
       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-400 mb-1">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-        Respuesta rápida
-      </span>
       <h3 className="text-xl sm:text-2xl font-bold text-white">
-        Escríbanos directo por WhatsApp
+        Escríbanos por WhatsApp
       </h3>
       <p className="text-sm text-slate-400 mt-1">
-        Sin formularios largos. Cuéntenos brevemente su consulta y le
-        respondemos a la brevedad.
+         Cuéntenos brevemente su consulta y le respondemos a la brevedad.
       </p>
     </div>
 
