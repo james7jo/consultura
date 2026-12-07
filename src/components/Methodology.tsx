@@ -61,6 +61,18 @@ const trayectoria = [
   },
 ];
 
+const formacionGrado = [
+  {
+    titulo: "Licenciatura en Derecho",
+    institucion:
+      "Facultad de Ciencias Jurídicas y Políticas · Universidad Mayor de San Simón (UMSS)",
+  },
+  {
+    titulo: "Ingeniería Financiera",
+    institucion: "Universidad Privada Boliviana (UPB)",
+  },
+];
+
 const maestrias = [
   "Derecho privado multidisciplinario y derecho corporativo",
   "Organizaciones sin fines de lucro",
@@ -374,6 +386,31 @@ export default function Methodology() {
                   </h4>
 
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">
+                    Formación de grado
+                  </p>
+                  <ul className="space-y-2.5">
+                    {formacionGrado.map((g) => (
+                      <li
+                        key={g.titulo}
+                        className="flex gap-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10"
+                      >
+                        <GraduationCap
+                          className="w-5 h-5 shrink-0 text-cyan-300 mt-0.5"
+                          strokeWidth={1.6}
+                        />
+                        <div>
+                          <div className="text-sm font-semibold text-white leading-snug">
+                            {g.titulo}
+                          </div>
+                          <div className="mt-0.5 text-xs text-slate-400 leading-snug">
+                            {g.institucion}
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">
                     Maestrías
                   </p>
                   <ul className="space-y-2.5">
