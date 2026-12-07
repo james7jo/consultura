@@ -151,10 +151,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-xl text-slate-200 max-w-xl mx-auto lg:mx-0 mb-3 leading-relaxed drop-shadow-sm"
             >
-              Respaldo legal en derecho inmobiliario, corporativo y civil para
-              edificios, condominios y copropietarios, asesorando al directorio
-              en registros y normativa municipal, departamental y nacional
-              vigente.
+              Respaldo legal en derecho inmobiliario, corporativo y civil para edificios, condominios y copropietarios —con la experiencia de haber constituido legalmente a 185 asociaciones a nivel nacional—, asesorando al directorio en registros y normativa municipal, departamental y nacional vigente.
             </motion.p>
 
             <motion.p
